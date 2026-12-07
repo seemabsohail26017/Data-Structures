@@ -1,0 +1,46 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+ 
+class Graph {
+int vertices;
+vector<int>* adj;
+ 
+public:
+Graph(int v) {
+vertices = v;
+adj = new vector<int>[v];
+}
+ 
+void addEdge(int u, int v) {
+adj[u].push_back(v);
+adj[v].push_back(u); // Undirected Graph
+}
+ 
+void DFS(int vertex, vector<bool>& visited) {
+visited[vertex] = true;
+cout << vertex << " ";
+ 
+for(int neighbor : adj[vertex]) {
+if(!visited[neighbor]) {
+DFS(neighbor, visited);
+}
+}
+}
+};
+ 
+int main() {
+Graph g(5);
+ 
+g.addEdge(0,1);
+g.addEdge(0,2);
+g.addEdge(1,3);
+g.addEdge(1,4);
+ 
+vector<bool> visited(5,false);
+ 
+cout << "DFS Traversal: ";
+g.DFS(0, visited);
+ 
+return 0;
+}
