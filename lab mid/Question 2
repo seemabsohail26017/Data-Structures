@@ -1,0 +1,165 @@
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+struct Node {
+    int key;
+    Node* left;
+    Node* right;
+    int height;
+
+    Node(int value) {
+        key = value;
+        left = NULL;
+        right = NULL;
+        height = 1;
+    }
+};
+
+// Return the height of a node
+int height(Node* n) {
+    if (n == NULL)
+        return 0;
+
+    return n->height;
+}
+
+// Calculate the balance factor
+int getBalance(Node* n) {
+    if (n == NULL)
+        return 0;
+
+    return height(n->left) - height(n->right);
+}
+
+// Perform a right rotation
+Node* rightRotate(Node* y) {
+    Node* x = y->left;
+    Node* temp = x->right;
+
+    x->right = y;
+    y->left = temp;
+
+    y->height = 1 + max(height(y->left), height(y->right));
+    x->height = 1 + max(height(x->left), height(x->right));
+
+    return x;
+}
+
+// Perform a left rotation
+Node* leftRotate(Node* x) {
+    Node* y = x->right;
+    Node* temp = y->left;
+
+    y->left = x;
+    x->right = temp;
+
+    x->height = 1 + max(height(x->left), height(x->right));
+    y->height = 1 + max(height(y->left), height(y->right));
+
+    return y;
+}
+
+// Insert a key and balance the AVL tree
+Node* insert(Node* root, int key) {
+
+    // Normal BST insertion
+    if (root == NULL)
+        return new Node(key);
+
+    if (key < root->key)
+        root->left = insert(root->left, key);
+    else if (key > root->key)
+        root->right = insert(root->right, key);
+    else
+        return root;
+
+    // Update the height
+    root->height = 1 + max(height(root->left),
+                           height(root->right));
+
+    int balance = getBalance(root);
+
+    // LL case
+    if (balance > 1 && key < root->left->key)
+        return rightRotate(root);
+
+    // RR case
+    if (balance < -1 && key > root->right->key)
+        return leftRotate(root);
+
+    // LR case
+    if (balance > 1 && key > root->left->key) {
+        root->left = leftRotate(root->left);
+        return rightRotate(root);
+    }
+
+    // RL case
+    if (balance < -1 && key < root->right->key) {
+        root->right = rightRotate(root->right);
+        return leftRotate(root);
+    }
+
+    return root;
+}
+
+// Print the tree in preorder
+void preorder(Node* root) {
+    if (root == NULL)
+        return;
+
+    cout << root->key << " ";
+    preorder(root->left);
+    preorder(root->right);
+}
+
+// Display the tree sideways
+void displayTree(Node* root, int space = 0) {
+    if (root == NULL)
+        return;
+
+    space += 5;
+
+    displayTree(root->right, space);
+
+    cout << endl;
+
+    for (int i = 5; i < space; i++)
+        cout << " ";
+cout << root->key << endl;
+displayTree(root->left, space);
+}
+// Free the allocated memory
+void deleteTree(Node* root) {
+    if (root == NULL)
+        return;
+deleteTree(root->left);
+    deleteTree(root->right);
+    delete root;
+}
+
+int main() {
+    Node* root = NULL;
+
+    int keys[] = {
+        90, 30, 80, 70, 50, 60,
+        40, 100, 120, 20, 10, 110
+    };
+int size = sizeof(keys) / sizeof(keys[0]);
+
+    cout << "AVL Tree Insertion" << endl;
+ for (int i = 0; i < size; i++) {
+        root = insert(root, keys[i]);
+        cout << "Inserted: " << keys[i] << endl;
+}
+cout << "\nPreorder Traversal: ";
+    preorder(root);
+
+    cout << "\n\nFinal AVL Tree:";
+    displayTree(root);
+
+    deleteTree(root);
+
+    return 0;
+}
+
