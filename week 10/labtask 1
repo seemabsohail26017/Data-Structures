@@ -1,0 +1,45 @@
+#include <iostream>
+#include <queue>
+using namespace std;
+
+struct Patient
+{
+    int patientID;
+    string patientName;
+    string condition;
+    int priority;
+
+    // Comparator for priority queue
+    bool operator<(const Patient &p) const
+    {
+        return priority < p.priority;
+    }
+};
+
+int main()
+{
+    priority_queue<Patient> hospitalQueue;
+
+    // Register Patients
+    hospitalQueue.push({101, "Ali", "High Fever", 3});
+    hospitalQueue.push({102, "Ahmed", "Heart Attack", 5});
+    hospitalQueue.push({103, "Sara", "Regular Checkup", 1});
+    hospitalQueue.push({104, "Ayesha", "Accident", 4});
+    hospitalQueue.push({105, "Usman", "Mild Injury", 2});
+
+    cout << "Order of Patient Treatment:\n\n";
+
+    while(!hospitalQueue.empty())
+    {
+        Patient p = hospitalQueue.top();
+        hospitalQueue.pop();
+
+        cout << "Patient ID: " << p.patientID << endl;
+        cout << "Patient Name: " << p.patientName << endl;
+        cout << "Condition: " << p.condition << endl;
+        cout << "Priority: " << p.priority << endl;
+        cout << "-----------------------" << endl;
+    }
+
+    return 0;
+}
