@@ -1,0 +1,160 @@
+#include <iostream>
+using namespace std;
+
+const int SIZE = 100;
+
+// Queue implemented using an array
+class Queue {
+private:
+    int arr[SIZE];
+    int count;
+
+public:
+    Queue() {
+        count = 0;
+    }
+
+    // Add an element at the rear
+    void enqueue(int x) {
+        if (isFull()) {
+            cout << "Queue is full!" << endl;
+            return;
+        }
+
+        arr[count] = x;
+        count++;
+    }
+
+    // Remove the front element
+    int dequeue() {
+        if (isEmpty()) {
+            cout << "Queue is empty!" << endl;
+            return -1;
+        }
+
+        int value = arr[0];
+
+        // Shift the remaining elements left
+        for (int i = 0; i < count - 1; i++) {
+            arr[i] = arr[i + 1];
+        }
+
+        count--;
+        return value;
+    }
+
+    // Return the front element without removing it
+    int front() {
+        if (isEmpty()) {
+            cout << "Queue is empty!" << endl;
+            return -1;
+        }
+
+        return arr[0];
+    }
+
+    bool isEmpty() {
+        return count == 0;
+    }
+
+    bool isFull() {
+        return count == SIZE;
+    }
+
+    void display() {
+        cout << "[";
+        for (int i = 0; i < count; i++) {
+            cout << arr[i];
+            if (i < count - 1)
+                cout << ", ";
+        }
+        cout << "]";
+    }
+};
+
+// Stack made using exactly two queues
+class MyStack {
+private:
+    Queue q1, q2;
+
+public:
+    // Add an element so that it becomes the top
+    void push(int x) {
+        q2.enqueue(x);
+
+        // Move all old elements behind the new element
+        while (!q1.isEmpty()) {
+            q2.enqueue(q1.dequeue());
+        }
+
+        // Swap the two queues
+        Queue temp = q1;
+        q1 = q2;
+        q2 = temp;
+    }
+
+    // Remove and return the top element
+    int pop() {
+        if (isEmpty()) {
+            cout << "Stack is empty!" << endl;
+            return -1;
+        }
+
+        return q1.dequeue();
+    }
+
+    // Return the top element without removing it
+    int top() {
+        if (isEmpty()) {
+            cout << "Stack is empty!" << endl;
+            return -1;
+        }
+
+        return q1.front();
+    }
+
+    bool isEmpty() {
+        return q1.isEmpty();
+    }
+
+    void display() {
+        cout << "Stack (top to bottom): ";
+        q1.display();
+        cout << endl;
+
+        cout << "q1 = ";
+        q1.display();
+        cout << endl;
+cout << "q2 = ";
+        q2.display();
+        cout << endl;
+    }
+};
+int main() {
+    MyStack s;
+
+    cout << "Push 15" << endl;
+    s.push(15);
+    s.display();
+
+    cout << "\nPush 25" << endl;
+    s.push(25);
+    s.display();
+
+    cout << "\nPush 35" << endl;
+    s.push(35);
+    s.display();
+
+    cout << "\nPop: " << s.pop() << endl;
+    s.display();
+
+    cout << "\nPush 45" << endl;
+    s.push(45);
+    s.display();
+
+    cout << "\nTop: " << s.top() << endl;
+    s.display();
+cout << "\nPop: " << s.pop() << endl;
+    s.display();
+return 0;
+}
