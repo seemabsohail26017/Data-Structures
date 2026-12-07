@@ -1,0 +1,102 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+ 
+using namespace std;
+ 
+struct Edge
+{
+int source;
+int destination;
+int weight;
+};
+ 
+class Graph
+{
+int vertices;
+vector<Edge> edges;
+ 
+public:
+ 
+Graph(int v)
+{
+vertices = v;
+}
+ 
+void addEdge(int s, int d, int w)
+{
+edges.push_back({s, d, w});
+}
+ 
+int findParent(vector<int>& parent, int node)
+{
+if(parent[node] == node)
+return node;
+ 
+return findParent(parent, parent[node]);
+}
+ 
+void unionSets(vector<int>& parent, int x, int y)
+{
+int px = findParent(parent, x);
+int py = findParent(parent, y);
+ 
+parent[px] = py;
+}
+ 
+void kruskalMST()
+{
+sort(edges.begin(), edges.end(),
+Edge a, Edge b
+{
+return a.weight < b.weight;
+});
+ 
+vector<int> parent(vertices);
+ 
+for(int i = 0; i < vertices; i++)
+parent[i] = i;
+ 
+int totalCost = 0;
+ 
+cout << "Edges in MST:\n";
+ 
+for(auto edge : edges)
+{
+int srcParent = findParent(parent, edge.source);
+int destParent = findParent(parent, edge.destination);
+ 
+if(srcParent != destParent)
+{
+cout << edge.source << " - "
+<< edge.destination
+<< " : "
+<< edge.weight << endl;
+ 
+totalCost += edge.weight;
+ 
+unionSets(parent,
+srcParent,
+destParent);
+}
+}
+ 
+cout << "\nTotal MST Cost = "
+<< totalCost << endl;
+}
+};
+ 
+int main()
+{
+Graph g(4);
+ 
+g.addEdge(0,1,4);
+g.addEdge(0,2,6);
+g.addEdge(0,3,5);
+g.addEdge(1,3,2);
+g.addEdge(2,3,1);
+ 
+g.kruskalMST();
+ 
+return 0;
+}
