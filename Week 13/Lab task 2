@@ -1,0 +1,15 @@
+void searchStudent(int id)
+{
+    for (int i = 0; i < studentCount; i++)
+    {
+        if (students[i].id == id)
+        {
+            cout << "Student Found!" << endl;
+            cout << "ID: " << students[i].id << endl;
+            cout << "Name: " << students[i].name << endl;
+            return;
+        }
+    }
+
+    cout << "Student not found!";
+}
