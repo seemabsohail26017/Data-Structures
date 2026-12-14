@@ -1,0 +1,66 @@
+#include <iostream>
+using namespace std;
+
+struct Node
+{
+    int data;
+    Node* next;
+};
+
+void insertionSort(Node*& head)
+{
+    Node* sorted = NULL;
+    Node* current = head;
+
+    while (current != NULL)
+    {
+        Node* next = current->next;
+
+        if (sorted == NULL || sorted->data >= current->data)
+        {
+            current->next = sorted;
+            sorted = current;
+        }
+        else
+        {
+            Node* temp = sorted;
+
+            while (temp->next != NULL &&
+                   temp->next->data < current->data)
+            {
+                temp = temp->next;
+            }
+
+            current->next = temp->next;
+            temp->next = current;
+        }
+
+        current = next;
+    }
+
+    head = sorted;
+}
+
+void display(Node* head)
+{
+    while (head != NULL)
+    {
+        cout << head->data << " ";
+        head = head->next;
+    }
+}
+
+int main()
+{
+    Node* head = new Node{5, NULL};
+    head->next = new Node{2, NULL};
+    head->next->next = new Node{8, NULL};
+    head->next->next->next = new Node{1, NULL};
+
+    insertionSort(head);
+
+    cout << "Sorted Linked List: ";
+    display(head);
+
+    return 0;
+}
