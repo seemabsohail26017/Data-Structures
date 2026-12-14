@@ -1,0 +1,31 @@
+void deleteElement(int key)
+{
+    int index = key % SIZE;
+
+    Node* temp = table[index];
+    Node* prev = NULL;
+
+    while (temp != NULL)
+    {
+        if (temp->data == key)
+        {
+            if (prev == NULL)
+            {
+                table[index] = temp->next;
+            }
+            else
+            {
+                prev->next = temp->next;
+            }
+
+            delete temp;
+            cout << "Element deleted successfully";
+            return;
+        }
+
+        prev = temp;
+        temp = temp->next;
+    }
+
+    cout << "Element not found";
+}
